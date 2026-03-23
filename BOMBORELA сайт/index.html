@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+    <link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бомбочки для ванны | Ароматная релаксация</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon.png">
+<link rel="icon" type="image/png" sizes="16x16" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* БАЗОВЫЕ СБРОСЫ И ПЕРЕМЕННЫЕ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* ПОЛУПРОЗРАЧНЫЙ ПЕРЕЛИВАЮЩИЙСЯ ФОН С ПРОЗРАЧНОСТЬЮ 50% */
+            background: linear-gradient(135deg, rgba(245, 240, 255, 0.5) 0%, rgba(230, 240, 250, 0.5) 100%), 
+                        linear-gradient(45deg, rgba(200, 220, 255, 0.5) 0%, rgba(220, 190, 255, 0.5) 25%, 
+                                          rgba(190, 230, 255, 0.5) 50%, rgba(240, 200, 255, 0.5) 75%, 
+                                          rgba(200, 220, 255, 0.5) 100%);
+            background-size: 100% 100%, 400% 400%;
+            /* ОЧЕНЬ МЕДЛЕННАЯ СКОРОСТЬ ПЕРЕЛИВАНИЯ - 120 СЕКУНД */
+            animation: gradientShift 120s ease infinite;
+            color: #1e1e2f;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 0%, 0% 0%; }
+            25% { background-position: 0% 0%, 100% 0%; }
+            50% { background-position: 0% 0%, 100% 100%; }
+            75% { background-position: 0% 0%, 0% 100%; }
+            100% { background-position: 0% 0%, 0% 0%; }
+        }
+
+        /* ========== ПЛАВНЫЕ АНИМАЦИИ ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(138, 43, 226, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(138, 43, 226, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(138, 43, 226, 0); }
+        }
+
+        /* Применяем анимации к секциям при загрузке */
+        .section, .hero, .product-card, .review-item {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Задержки для каскада */
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .review-item:nth-child(1) { animation-delay: 0.15s; }
+        .review-item:nth-child(2) { animation-delay: 0.3s; }
+        .review-item:nth-child(3) { animation-delay: 0.45s; }
+
+        /* Эффект парения для картинки */
+        .hero-image {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Пульсация для кнопок при наведении (уже есть, добавим ещё эффект) */
+        .btn {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn:hover {
+            transform: scale(1.08);
+            filter: brightness(1.1);
+        }
+
+        /* Плавное появление при наведении на карточки */
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 40px rgba(75, 108, 176, 0.3);
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Анимация для контактных иконок */
+        .contact-item {
+            transition: all 0.3s ease;
+        }
+        .contact-item:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+        }
+
+        /* ===== ЛИПКАЯ ШАПКА ===== */
+        .sticky-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(90deg, #4b6cb0 0%, #8a2be2 100%);
+            padding: 15px 30px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            backdrop-filter: blur(6px);
+            border-bottom: 2px solid rgba(255,255,255,0.25);
+            transition: all 0.2s ease;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.7rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            font-weight: 300;
+            font-size: 1rem;
+            display: block;
+            color: #ffe6a7;
+            letter-spacing: 0.5px;
+        }
+
+        .header-contacts {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: 500;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 18px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .contact-item a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .emoji-icon {
+            font-size: 1.3rem;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 6px 8px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #ffd966;
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 30px 60px;
+            /* Добавляем полупрозрачность для контейнера, чтобы фон просвечивал */
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(2px);
+            border-radius: 60px 60px 30px 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        /* Герой-секция с новой картинкой */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin: 40px 0 60px;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1 1 350px;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2c3e50, #4b6cb0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #2d3e50;
+            margin-bottom: 25px;
+            max-width: 500px;
+        }
+
+        /* НОВАЯ КАРТИНКА - яркая бомбочка с пузырьками */
+        .hero-image {
+            flex: 1 1 300px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300"><circle cx="150" cy="150" r="120" fill="%23ff9ff3" stroke="%238a2be2" stroke-width="8" stroke-dasharray="10 5"/><circle cx="150" cy="150" r="100" fill="%23feca57" stroke="%23ff6b4a" stroke-width="6" stroke-dasharray="8 4"/><circle cx="150" cy="150" r="80" fill="%2348dbfb" stroke="%232e86de" stroke-width="4"/><circle cx="150" cy="150" r="60" fill="%23ff9ff3" stroke="%23f368e0" stroke-width="4"/><circle cx="150" cy="150" r="40" fill="%23ffcccc" stroke="%23ff6b4a" stroke-width="2"/><circle cx="120" cy="110" r="15" fill="%23ffffff" opacity="0.8"/><circle cx="180" cy="130" r="20" fill="%23ffffff" opacity="0.7"/><circle cx="190" cy="190" r="12" fill="%23ffffff" opacity="0.9"/><circle cx="100" cy="190" r="18" fill="%23ffffff" opacity="0.6"/><circle cx="80" cy="140" r="14" fill="%23ffffff" opacity="0.8"/><circle cx="200" cy="80" r="16" fill="%23ffffff" opacity="0.7"/><path d="M70 220 Q 110 250 150 230 Q 190 210 220 240" stroke="%23ff9f43" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.6"/><text x="150" y="270" font-size="24" text-anchor="middle" fill="%23ffffff" font-weight="bold" text-shadow="2px 2px 4px black">BATH BOMB</text></svg>') no-repeat center;
+            background-size: contain;
+            min-height: 300px;
+            filter: drop-shadow(0 10px 20px rgba(138, 43, 226, 0.4));
+        }
+
+        /* Стили секций */
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px dashed rgba(75, 108, 176, 0.2);
+            scroll-margin-top: 120px;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 0 20px 5px 20px;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #4b6cb0, #8a2be2);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .section-title:hover::after {
+            width: 120px;
+        }
+
+        /* Карточки товаров */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 24px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(75, 108, 176, 0.15);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .product-icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+        .product-card:hover .product-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .product-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #1e1e2f;
+        }
+
+        .product-card p {
+            color: #2d3e50;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #4b6cb0;
+            margin: 15px 0 10px;
+        }
+
+        .btn {
+            background: linear-gradient(145deg, #4b6cb0, #8a2be2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+        .btn:active::after {
+            width: 200px;
+            height: 200px;
+        }
+
+        /* Отзывы */
+        .reviews {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .review-item {
+            background: rgba(255,255,240,0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            padding: 25px;
+            flex: 1 1 260px;
+            border: 1px solid white;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .review-item:hover {
+            transform: translateY(-6px) scale(1.01);
+            box-shadow: 0 20px 30px rgba(75,108,176,0.2);
+            background: rgba(255,255,255,0.8);
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: #4b6cb0;
+        }
+
+        /* Контакты в футере - БЕЗ АДРЕСА, С ДОСТАВКОЙ */
+        .contact-footer {
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(6px);
+            border-radius: 48px;
+            padding: 30px 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .contact-footer .contact-item {
+            background: rgba(75,108,176,0.2);
+            border: 1px solid #4b6cb0;
+        }
+
+        .contact-footer .contact-item a {
+            color: #1e1e2f;
+        }
+
+        /* Новый блок с доставкой */
+        .delivery-info {
+            background: linear-gradient(145deg, rgba(224, 201, 255, 0.8), rgba(212, 224, 255, 0.8));
+            border-radius: 40px;
+            padding: 18px 30px;
+            text-align: center;
+            font-weight: 600;
+            color: #1e1e2f;
+            border: 2px solid white;
+            box-shadow: 0 4px 15px rgba(75,108,176,0.3);
+            margin: 20px 0;
+            animation: pulseGlow 2s infinite;
+            backdrop-filter: blur(4px);
+        }
+
+        .delivery-info span {
+            font-size: 1.3rem;
+            margin-right: 10px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 750px) {
+            .sticky-header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-left: 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .header-contacts {
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .contact-footer {
+                flex-direction: column;
+                gap: 15px;
+                align-items: stretch;
+            }
+            .container {
+                padding: 15px 15px 40px;
+                border-radius: 30px;
+            }
+        }
+
+        /* Класс для анимации перемещения (будет добавляться через JS) */
+        .section-highlight {
+            transition: background-color 0.5s ease, box-shadow 0.5s ease;
+            background-color: rgba(255, 215, 0, 0.2) !important;
+            box-shadow: 0 0 40px rgba(138, 43, 226, 0.4) !important;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЛИПКАЯ ШАПКА -->
+    <header class="sticky-header">
+        <div class="logo">
+            🌊 BOMBORELA
+            <span>бомбочки для ванны</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#catalog" class="nav-link">Каталог</a>
+            <a href="#advantages" class="nav-link">Почему мы</a>
+            <a href="#reviews" class="nav-link">Отзывы</a>
+            <a href="#contacts" class="nav-link">Контакты</a>
+        </nav>
+        <div class="header-contacts">
+            <div class="contact-item">
+                <span class="emoji-icon">📧</span>
+                <a href="mailto:chesnokov1111111@gmail.com">chesnokov1111111@gmail.com</a>
+            </div>
+            <div class="contact-item">
+                <span class="emoji-icon">📞</span>
+                <a href="tel:+79257775908">+7 (925) 777-59-08</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ГЛАВНАЯ С НОВОЙ КАРТИНКОЙ -->
+        <div class="hero">
+            <div class="hero-text">
+                <h1>Раствори стресс в ароматной пене</h1>
+                <p>Натуральные бомбочки для ванны с эфирными маслами. Сделай каждый день праздником!</p>
+                <a href="#catalog" style="text-decoration: none;"><button class="btn">Смотреть каталог</button></a>
+            </div>
+            <div class="hero-image"></div>
+        </div>
+
+        <!-- СЕКЦИЯ КАТАЛОГ -->
+        <section id="catalog" class="section">
+            <h2 class="section-title">Наши бомбочки</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-icon">🌸</div>
+                    <h3>Лавандовый сон</h3>
+                    <p>Эфирное масло лаванды, морская соль, сухие цветы.</p>
+                    <div class="price">350 ₽</div>
+                    <button class="btn">В корзину</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🍊</div>
+                    <h3>Цитрус-бум</h3>
+                    <p>Апельсин и грейпфрут для бодрости.</p>
+                    <div class="price">380 ₽</div>
+                    <button class="btn">В корзину</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🌿</div>
+                    <h3>Мятная свежесть</h3>
+                    <p>Мята, эвкалипт и немного эфирного чайного дерева.</p>
+                    <div class="price">370 ₽</div>
+                    <button class="btn">В корзину</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🌹</div>
+                    <h3>Розовый нектар</h3>
+                    <p>Лепестки роз, иланг-иланг, ванильное настроение.</p>
+                    <div class="price">400 ₽</div>
+                    <button class="btn">В корзину</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ ПРЕИМУЩЕСТВА -->
+        <section id="advantages" class="section">
+            <h2 class="section-title">Почему выбирают нас</h2>
+                <div class="product-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));"></div>
+                <div class="product-card" style="background: rgba(220,240,255,0.6);">
+                    <div class="product-icon">🌱</div>
+                    <h3>100% натурально</h3>
+                    <p>Только соль, масла и травы — никакой химии.</p>
+                </div>
+                <div class="product-card" style="background: rgba(230,220,250,0.6);">
+                    <div class="product-icon">🎁</div>
+                    <h3>Крафт-упаковка</h3>
+                    <p>Экологичная коробка, которую не стыдно подарить.</p>
+                </div>
+                <div class="product-card" style="background: rgba(210,240,220,0.6);">
+                    <div class="product-icon">✨</div>
+                    <h3>Шипение 10 минут</h3>
+                    <p>Долгое и яркое растворение с облаками пены.</p>
+                </div>
+                <div class="product-card" style="background: rgba(255,225,230,0.6);">
+                    <div class="product-icon">🚚</div>
+                    <h3>Быстрая доставка</h3>
+                    <p>По Москве и Московской области сдэком.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ ОТЗЫВЫ -->
+        <section id="reviews" class="section">
+            <h2 class="section-title">Отзывы наших клиентов</h2>
+            <div class="reviews">
+                <div class="review-item">
+                    <div class="review-text">«После тяжёлого дня лавандовая бомбочка — просто спасение! Кожа мягкая, аромат нежный, уснула прям в ванне.»</div>
+                    <div class="review-author">— Екатерина, 22 года</div>
+                </div>
+                <div class="review-item">
+                    <div class="review-text">«Заказывала цитрусовые. Очень бодрят утром, в выходные прям перезагрузка. Вода становится красивого цвета, понравилось!»</div>
+                    <div class="review-author">— Михаил, 28 лет</div>
+                </div>
+                <div class="review-item">
+                    <div class="review-text">«Дети в восторге от розовой бомбочки. Теперь просят только такие купаться. Состав порадовал — всё читаемо и натурально.»</div>
+                    <div class="review-author">— Анна, 25 лет</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ КОНТАКТЫ (без местонахождения, с доставкой по МО и МО) -->
+        <section id="contacts" class="section" style="border-bottom: none;">
+            <h2 class="section-title">Как нас найти</h2>
+            
+            <!-- БЛОК ДОСТАВКИ (новый, вместо адреса) -->
+            <div class="delivery-info">
+                <span>🚚</span> Доставка по Москве и Московской области
+            </div>
+
+            <div class="contact-footer">
+                <div class="contact-item">
+                    <span class="emoji-icon">📧</span>
+                    <a href="mailto:chesnokov1111111@gmail.com">chesnokov1111111@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="emoji-icon">📞</span>
+                    <a href="tel:+79257775908">+7 (925) 777-59-08</a>
+                </div>
+                <div class="contact-item" style="background: transparent; backdrop-filter: none; border: 1px solid #4b6cb0;">
+                    <span class="emoji-icon">⏰</span>
+                    <span style="color:#1e1e2f;">Ежедневно 10:00–22:00</span>
+                </div>
+            </div>
+            <p style="margin-top: 30px; text-align: center; opacity: 0.7;">Напишите или позвоните — мы всегда на связи и поможем выбрать идеальную бомбочку!</p>
+        </section>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer style="background: linear-gradient(90deg, #4b6cb0, #8a2be2); padding: 20px; text-align: center; color: white; margin-top: 30px;">
+        <p>© 2025 BOMBORELA — магия в каждой бомбочке. Все права защищены.</p>
+        <p style="font-size: 0.9rem;">
+            Контактные данные: 
+            <a href="mailto:chesnokov1111111@gmail.com" style="color: #ffd966;">chesnokov1111111@gmail.com</a> | 
+            <a href="tel:+79257775908" style="color: #ffd966;">+7 (925) 777-59-08</a>
+        </p>
+        <p style="font-size: 0.9rem; margin-top: 5px;">🚚 Доставка по Москве и Московской области</p>
+    </footer>
+
+    <script>
+        (function() {
+            // Плавный скролл к якорям с анимацией подсветки секции
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            // Функция для плавного скролла с подсветкой цели
+            function smoothScrollWithHighlight(targetId) {
+                const targetElement = document.getElementById(targetId);
+                if (!targetElement) return;
+                
+                // Плавный скролл с кастомной анимацией
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start',
+                    inline: 'nearest'
+                });
+                
+                // Добавляем класс подсветки
+                targetElement.classList.add('section-highlight');
+                
+                // Убираем класс подсветки через 1.5 секунды
+                setTimeout(() => {
+                    targetElement.classList.remove('section-highlight');
+                }, 1500);
+            }
+            
+            // Назначаем обработчики для всех якорных ссылок
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault(); // Отключаем стандартное поведение
+                    
+                    const href = this.getAttribute('href'); // Получаем href вида #catalog
+                    if (href && href.startsWith('#')) {
+                        const targetId = href.substring(1); // Убираем #
+                        smoothScrollWithHighlight(targetId);
+                    }
+                });
+            });
+            
+            // Также обрабатываем кнопку "Смотреть каталог" на главной
+            const catalogBtn = document.querySelector('a[href="#catalog"] buttona');
+            if (catalogBtn) {
+                catalogBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    smoothScrollWithHighlight('catalog');
+                });
+            }
+            
+            // Дополнительно: обрабатываем ссылки в футере (если есть)
+            const footerLinks = document.querySelectorAll('footer a[href^="#"]');
+            footerLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        const targetId = href.substring(1);
+                        smoothScrollWithHighlight(targetId);
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
